@@ -228,7 +228,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       .tag.warn { border-color: #ef4444; color: #ef4444; }
       .tag.learn { border-color: ${a}; color: ${a}; }
       .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-      .refine-box { display: flex; flex-direction: column; gap: 7px; }\n      .refine-row { display: flex; gap: 8px; }\n      .refine-input { min-width: 0; flex: 1; background: ${light ? '#1b1b26' : '#1b1b26'}; color: inherit; border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'}; border-radius: 9px; padding: 9px 11px; font-size: 12px; }
+      .refine-box { display: flex; flex-direction: column; gap: 7px; }\n      .refine-row { display: flex; gap: 8px; }\n      .refine-input { min-width: 0; flex: 1; background: ${light ? '#f7f7fa' : '#1b1b26'}; color: inherit; border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'}; border-radius: 9px; padding: 9px 11px; font-size: 12px; }
       button.act {
         border: none; border-radius: 9px; padding: 8px 14px; font-size: 12.5px; font-weight: 600;
         cursor: pointer; background: ${light ? '#ececf2' : '#262633'}; color: inherit;
@@ -579,8 +579,8 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
     const input = findInput();
     if (input) {
       const rect = input.getBoundingClientRect();
-      const left = Math.min(rect.right - 28, window.innerWidth - 56);
-      const top = Math.max(8, rect.top - 46);
+      const left = Math.min(rect.right - 120, window.innerWidth - 140);
+      const top = Math.max(8, rect.top - 50);
       fab.style.left = Math.max(8, left) + 'px';
       fab.style.top = top + 'px';
     } else {
@@ -826,7 +826,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
   chrome.runtime.onMessage.addListener((msg) => {
     if (!msg) return;
     if (msg.type === 'TRIGGER_COACH') coachCurrentPrompt(msg.selection || '');
-    if (msg.type === 'SETTINGS_UPDATED') { settings = msg.settings; if (fab) { fab.style.background = accent(); } }
+    if (msg.type === 'SETTINGS_UPDATED') { settings = msg.settings; if (fab) { fab.style.background = 'linear-gradient(135deg,' + accent() + ', #51447f)'; } }
   });
 
   // ------------------------------------------------------------- init
