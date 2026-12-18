@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Prism</title>
+  <title>Morrow</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body class="theme-dark accent-violet">
   <header class="head">
-    <div class="logo">💎</div>
+    <div class="logo" aria-label="Morrow">M</div>
     <div>
-      <h1>Prism</h1>
+      <h1>Morrow</h1>
       <p id="status" class="status">Loading…</p>
     </div>
     <button id="openOptions" class="icon-btn" title="Full settings">⚙️</button>
@@ -18,6 +18,21 @@
   <section class="card">
     <button id="coachTab" class="btn primary full">✨ Coach the prompt on this tab</button>
     <p class="hint">Works on ChatGPT, Claude, Gemini, DeepSeek &amp; Perplexity. Shortcut: <kbd>Ctrl+Shift+E</kbd></p>
+  </section>
+
+  <section class="card">
+    <h2>Workspace mode</h2>
+    <label class="row">
+      <span>Optimize for</span>
+      <select id="workspaceMode">
+        <option value="general">General</option>
+        <option value="developer">Developer</option>
+        <option value="study">Study</option>
+        <option value="creative">Creative</option>
+        <option value="research">Research</option>
+      </select>
+    </label>
+    <p class="hint">Morrow adapts its prompt guidance to the kind of work you are doing.</p>
   </section>
 
   <section class="card">

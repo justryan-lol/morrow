@@ -1,5 +1,5 @@
 /**
- * Prism — popup logic.
+ * Morrow — popup logic.
  * Shows status, quick settings, recent history; can trigger a coach on the
  * active tab and copy/replace the optimized prompt.
  */
@@ -20,7 +20,8 @@
     clearHistory: $('clearHistory'),
     openOptions: $('openOptions'),
     openFavorites: $('openFavorites'),
-    modeBadge: $('modeBadge')
+    modeBadge: $('modeBadge'),
+    workspaceMode: $('workspaceMode')
   };
 
   let settings = null;
@@ -55,6 +56,7 @@
     }
     applyTheme(settings);
     el.provider.value = settings.provider || 'offline';
+    el.workspaceMode.value = settings.workspaceMode || 'general';
     el.allowCloud.checked = !!(settings.privacy && settings.privacy.allowCloudAi);
     el.theme.value = (settings.appearance && settings.appearance.theme) || 'dark';
     el.accent.value = (settings.appearance && settings.appearance.accent) || 'violet';
@@ -115,7 +117,7 @@
       if (!res || !res.ok) throw new Error((res && res.error) || 'Coaching failed.');
       await navigator.clipboard.writeText(res.optimized);
       el.status.textContent = 'Optimized prompt copied to clipboard.';
-      el.coachTab.textContent = '✨ Copied! Open Prism again to reuse';
+      el.coachTab.textContent = '✨ Copied! Open Morrow again to reuse';
     } catch (e) {
       el.status.textContent = e.message || 'Could not coach this tab.';
       el.coachTab.disabled = false;
@@ -126,6 +128,11 @@
   el.provider.addEventListener('change', async () => {
     settings = await CoachStorage.saveSettings({ provider: el.provider.value });
     await init();
+  });
+  el.workspaceMode.addEventListener('change', async () => {
+    settings = await CoachStorage.saveSettings({ workspaceMode: el.workspaceMode.value });
+    el.status.textContent = 'Workspace mode saved.';
+    notifyTabs();
   });
   el.allowCloud.addEventListener('change', async () => {
     settings = await CoachStorage.saveSettings({ privacy: { allowCloudAi: el.allowCloud.checked } });

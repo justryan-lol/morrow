@@ -1,6 +1,6 @@
-/* Prism — options page styles */
-body.theme-dark { --bg: #12121a; --fg: #e8e8f0; --card: #1a1a26; --border: #2c2c3a; --muted: #9a9ab0; --soft: #23232f; }
-body.theme-light { --bg: #f4f4f8; --fg: #1a1a24; --card: #ffffff; --border: #d9d9e3; --muted: #6a6a80; --soft: #ececf2; }
+/* Morrow — options page styles */
+body.theme-dark { --bg: #0b0c12; --fg: #e8e8f0; --card: #1a1a26; --border: #2c2c3a; --muted: #9a9ab0; --soft: #23232f; }
+body.theme-light { --bg: #f5f6fb; --fg: #1a1a24; --card: #ffffff; --border: #d9d9e3; --muted: #6a6a80; --soft: #ececf2; }
 body.accent-violet { --accent: #8b5cf6; } body.accent-blue { --accent: #3b82f6; }
 body.accent-green { --accent: #10b981; } body.accent-orange { --accent: #f59e0b; }
 body.accent-pink { --accent: #ec4899; } body.accent-red { --accent: #ef4444; }
@@ -8,10 +8,10 @@ body.accent-pink { --accent: #ec4899; } body.accent-red { --accent: #ef4444; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg);
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; }
-.wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
 
 .top { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-.logo { width: 46px; height: 46px; border-radius: 13px; background: var(--accent); display: grid; place-items: center; font-size: 24px; }
+.logo { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(145deg,var(--accent),#51447f); display: grid; place-items: center; font-size: 24px; }
 h1 { margin: 0; font-size: 21px; }
 .sub { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 
@@ -23,7 +23,7 @@ h1 { margin: 0; font-size: 21px; }
 .panel { display: none; }
 .panel.active { display: block; }
 
-.group { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.group { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 16px; }
 .group h2 { margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .9px; color: var(--muted); }
 .group-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .group-head h2 { margin: 0; }

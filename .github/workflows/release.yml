@@ -32,20 +32,20 @@ jobs:
         run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
 
       - name: Restore CRX signing key
-        run: echo "${{ secrets.PRISM_CRX_KEY }}" | base64 -d > prism-key.pem
+        run: echo "${{ secrets.MORROW_CRX_KEY }}" | base64 -d > morrow-key.pem
 
       - name: Generate CRX
         run: |
           npm install --save-dev crx3
-          npx crx3 dist/ --crx dist/prism-${{ steps.version.outputs.VERSION }}.crx --key prism-key.pem
+          npx crx3 dist/ --crx dist/morrow-${{ steps.version.outputs.VERSION }}.crx --key morrow-key.pem
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
-          name: "Prism ${{ steps.version.outputs.VERSION }}"
+          name: "Morrow ${{ steps.version.outputs.VERSION }}"
           files: |
-            dist/prism-*.zip
-            dist/prism-*.crx
+            dist/morrow-*.zip
+            dist/morrow-*.crx
             dist/updates.xml
           generate_release_notes: true
         env:

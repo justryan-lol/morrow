@@ -1,5 +1,5 @@
 /**
- * Prism — build script.
+ * Morrow — build script.
  * 1. Minifies every JS file referenced by manifest.json (background, content,
  *    popup, options, utils) with esbuild into dist/ at the same relative path.
  * 2. Copies manifest.json, HTML, CSS, JSON assets and icons into dist/.
@@ -95,12 +95,12 @@ async function main() {
   // same XML works for every release once attached as a release asset.
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const extId = 'jnpkmmbfccpljgfechndpgnaegfilijh';
-  const repo = 'infoknahmed/prism-extension';
+  const repo = 'justryan-lol/Morrow';
   const updatesXml = [
     '<?xml version=\'1.0\' encoding=\'UTF-8\'?>',
     '<gupdate xmlns=\'http://www.google.com/update2/response\' protocol=\'2.0\'>',
     '  <app appid=\'' + extId + '\'>',
-    '    <updatecheck codebase=\'https://github.com/' + repo + '/releases/latest/download/prism-v' + pkg.version + '.crx\' version=\'' + pkg.version + '\' />',
+    '    <updatecheck codebase=\'https://github.com/' + repo + '/releases/latest/download/morrow-v' + pkg.version + '.crx\' version=\'' + pkg.version + '\' />',
     '  </app>',
     '</gupdate>',
     ''

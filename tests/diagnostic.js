@@ -1,5 +1,5 @@
 /**
- * Prism — self-diagnostic part 1.
+ * Morrow — self-diagnostic part 1.
  * Runs the extension's utils + background script inside a VM sandbox with a
  * stubbed chrome API, and validates manifests, assets and icons.
  */
@@ -130,7 +130,7 @@ section('Manifest & static assets');
 {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
   ok(m.manifest_version === 3, 'manifest.json is Manifest V3');
-  ok((m.name || '').includes('Prism'), 'manifest name present');
+  ok((m.name || '').includes('Morrow'), 'manifest name present');
   const requiredHosts = ['chat.openai.com', 'chatgpt.com', 'claude.ai', 'gemini.google.com', 'chat.deepseek.com', 'perplexity.ai'];
   const matches = m.content_scripts.flatMap((cs) => cs.matches).join(' ');
   ok(requiredHosts.every((h) => matches.includes(h)), 'content script matches all 5 target AI sites (+chatgpt.com)');

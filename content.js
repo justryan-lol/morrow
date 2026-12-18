@@ -2,7 +2,7 @@ import { analyzeTurn, extractConstraints } from './packages/core/index.ts';
 import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElement } from './packages/adapters/claude-adapter.ts';
 
 /**
- * Prism — content script.
+ * Morrow — content script.
  * Injects a floating coach button on supported AI chat sites, reads the
  * current prompt + conversation context, and renders a shadow-DOM coach
  * panel with analysis, optimized prompt, side-by-side comparison,
@@ -130,6 +130,17 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
     try { return AD.conversation() || ''; } catch (_) { return ''; }
   }
 
+  function modeGuidance() {
+    const mode = settings && settings.workspaceMode || 'general';
+    const guidance = {
+      developer: 'Workspace mode: Developer. Prioritize technically accurate solutions, explicit assumptions, runnable examples, edge cases, and maintainable code.',
+      study: 'Workspace mode: Study. Teach step by step, adapt to the learner level, define unfamiliar terms, use examples, and check understanding.',
+      creative: 'Workspace mode: Creative. Prioritize originality, vivid details, coherent style, strong structure, and avoid generic clichés.',
+      research: 'Workspace mode: Research. Separate facts from interpretation, prioritize credible evidence, identify uncertainty, and avoid invented sources.'
+    };
+    return guidance[mode] || '';
+  }
+
   // ---------------------------------------------------------- settings
 
   let settings = null;
@@ -179,17 +190,17 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       :host { all: initial; }
       * { box-sizing: border-box; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
       .panel {
-        position: fixed; z-index: 2147483646; width: min(680px, calc(100vw - 24px));
-        max-height: min(76vh, 640px); display: flex; flex-direction: column;
+        position: fixed; z-index: 2147483646; width: min(740px, calc(100vw - 24px));
+        max-height: min(82vh, 720px); display: flex; flex-direction: column;
         background: ${light ? '#ffffff' : '#14141b'};
         color: ${light ? '#1a1a24' : '#e8e8f0'};
         border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'};
-        border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,${light ? '.18' : '.55'});
+        border-radius: 20px; backdrop-filter: blur(18px); box-shadow: 0 18px 50px rgba(0,0,0,${light ? '.18' : '.55'});
         font-size: ${(settings && settings.appearance && settings.appearance.fontSize === 'small' && '13px') ||
                     (settings && settings.appearance && settings.appearance.fontSize === 'large' && '16px') || '14px'};
       }
-      .head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid ${light ? '#ececf2' : '#23232f'}; cursor: move; user-select: none; }
-      .logo { width: 22px; height: 22px; border-radius: 6px; background: ${a}; display: grid; place-items: center; font-size: 13px; }
+      .head { display: flex; align-items: center; gap: 8px; padding: 14px 17px; border-bottom: 1px solid ${light ? '#ececf2' : '#23232f'}; cursor: move; user-select: none; }
+      .logo { width: 30px; height: 30px; border-radius: 10px; background: ${a}; display: grid; place-items: center; font-size: 13px; }
       .title { font-weight: 700; font-size: 13px; letter-spacing: .2px; flex: 1; }
       .mode-badge { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid ${a}; color: ${a}; }
       .icon-btn { background: none; border: none; color: inherit; opacity: .6; cursor: pointer; font-size: 15px; padding: 2px 6px; border-radius: 6px; }
@@ -208,7 +219,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
         width: 100%; min-height: 150px; max-height: 240px; resize: vertical;
         background: ${light ? '#f7f7fa' : '#1b1b26'};
         color: inherit; border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'};
-        border-radius: 10px; padding: 10px; font-size: 12.5px; line-height: 1.5;
+        border-radius: 12px; padding: 12px; font-size: 12.5px; line-height: 1.5;
         font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; white-space: pre-wrap;
       }
       .compare .orig { overflow: auto; }
@@ -217,6 +228,9 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       .tag.warn { border-color: #ef4444; color: #ef4444; }
       .tag.learn { border-color: ${a}; color: ${a}; }
       .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .refine-box { display: flex; flex-direction: column; gap: 7px; }
+      .refine-row { display: flex; gap: 8px; }
+      .refine-input { min-width: 0; flex: 1; background: ${light ? '#f7f7fa' : '#1b1b26'}; color: inherit; border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'}; border-radius: 9px; padding: 9px 11px; font-size: 12px; }
       button.act {
         border: none; border-radius: 9px; padding: 8px 14px; font-size: 12.5px; font-weight: 600;
         cursor: pointer; background: ${light ? '#ececf2' : '#262633'}; color: inherit;
@@ -252,7 +266,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
   function ensureHost() {
     if (root) return root;
     host = document.createElement('div');
-    host.id = 'prism-host';
+    host.id = 'morrow-host';
     document.documentElement.appendChild(host);
     root = host.attachShadow({ mode: 'open' });
     return root;
@@ -287,7 +301,9 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
 
   async function coachCurrentPrompt(preselected) {
     const input = findInput();
-    const promptText = (preselected && preselected.trim()) || readInput(input).trim();
+    const rawPromptText = (preselected && preselected.trim()) || readInput(input).trim();
+    const modeNote = modeGuidance();
+    const promptText = rawPromptText ? rawPromptText + (modeNote && !rawPromptText.includes(modeNote) ? '\n\n' + modeNote : '') : '';
     if (!promptText) {
       toast('Type or select a prompt first, then press the coach button.', 'err');
       openPanel({ empty: 'No prompt detected. Type or select some text and try again.' });
@@ -311,7 +327,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       toast(res.mode === 'offline' ? 'Coached with the built-in rule engine' :
             res.mode === 'offline-fallback' ? 'AI unavailable — used rule-based coach' : 'Prompt optimized with AI', res.mode === 'offline-fallback' ? '' : 'ok');
     } catch (e) {
-      openPanel({ error: 'Network error — could not reach the Prism background. Please try again.' });
+      openPanel({ error: 'Network error — could not reach the Morrow background. Please try again.' });
       toast('Network error, please try again.', 'err');
     }
   }
@@ -334,8 +350,8 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
 
     panel.innerHTML = `
       <div class="head">
-        <div class="logo">🎓</div>
-        <div class="title">Prism</div>
+        <div class="logo">M</div>
+        <div class="title">Morrow</div>
         <span class="mode-badge">${esc(state && state.result ? (state.result.mode === 'offline' || state.result.mode === 'offline-fallback' ? 'rule-based' : 'AI') : (settings && settings.provider !== 'offline' ? 'AI: ' + settings.provider : 'offline'))}</span>
         <button class="icon-btn" data-x="templates" title="Templates">📋</button>
         <button class="icon-btn" data-x="close" title="Close">✕</button>
@@ -421,16 +437,16 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
 
   function renderResult(body, result) {
     const s = result.analysis.scores;
-    const dim = (v) => `<div class="score"><div class="num" style="color:${scoreColor(v)}">${v}</div><div class="bar"><i style="width:${v}%"></i></div></div>`;
+    const dim = (v, label) => `<div class="score"><div class="num" style="color:${scoreColor(v)}">${v}</div><div class="lbl">${label}</div><div class="bar"><i style="width:${v}%"></i></div></div>`;
 
     body.innerHTML = `
       <div class="scores">
-        ${dim(s.clarity)}${dim(s.specificity)}${dim(s.efficiency)}${dim(s.safety)}
-        <div class="score"><div class="num" style="color:${accent()}">${s.overall}</div><div class="bar"><i style="width:${s.overall}%"></i></div></div>
+        ${dim(s.clarity, 'Clarity')}${dim(s.specificity, 'Specificity')}${dim(s.efficiency, 'Efficiency')}${dim(s.safety, 'Safety')}
+        <div class="score"><div class="num" style="color:${accent()}">${s.overall}</div><div class="lbl">Overall</div><div class="bar"><i style="width:${s.overall}%"></i></div></div>
       </div>
       <div class="tags">
         <span class="tag">goal: ${esc(result.analysis.goal)}</span>
-        <span class="tag">tone: ${esc(result.analysis.tone)}</span>
+        <span class="tag">tone: ${esc(result.analysis.tone)}</span>\n        <span class="tag learn">mode: ${esc((settings && settings.workspaceMode) || 'general')}</span>\n        ${(result.analysis.missingContext || []).slice(0, 3).map((m) => `<span class="tag">Consider adding: ${esc(m)}</span>`).join('')}
         <span class="tag">~${result.analysis.wordCount} words · ~${result.analysis.tokenEstimate} tokens</span>
         ${(result.notes || []).map((n) => `<span class="tag ${n.type === 'warn' ? 'warn' : n.type === 'learn' ? 'learn' : ''}">${esc(n.text)}</span>`).join('')}
         ${result.analysis.safetyIssues.map((i) => `<span class="tag warn">⚠ ${esc(i.message)}</span>`).join('')}
@@ -446,6 +462,10 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
           <textarea class="opt">${esc(result.optimized)}</textarea>
         </div>
       </div>
+      <div class="refine-box">
+        <div class="sec-title">Refine this result</div>
+        <div class="refine-row"><input class="refine-input" type="text" placeholder="e.g. make it shorter or more technical" /><button class="act" data-x="refine">Refine</button></div>
+      </div>
       <div class="actions">
         <button class="act primary" data-x="replace">Replace prompt</button>
         <button class="act" data-x="copy">Copy optimized</button>
@@ -454,6 +474,11 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       </div>
     `;
 
+    body.querySelector('[data-x="refine"]').addEventListener('click', () => {
+      const instruction = (body.querySelector('.refine-input').value || '').trim();
+      if (!instruction) return toast('Add a refinement instruction first.', 'err');
+      coachCurrentPrompt(result.original + '\n\nRefinement request: ' + instruction);
+    });
     body.querySelector('[data-x="replace"]').addEventListener('click', () => {
       const input = findInput();
       const text = body.querySelector('.opt').value;
@@ -526,18 +551,26 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
 
   function ensureFab() {
     if (fab || !(settings && settings.behavior && settings.behavior.showButtonOnSites !== false)) return;
-    fab = document.createElement('div');
-    fab.id = 'prism-fab';
-    fab.title = 'Prism (Ctrl+Shift+E)';
+    fab = document.createElement('button');
+    fab.id = 'morrow-fab';
+    fab.type = 'button';
+    fab.title = 'Morrow · Improve this prompt (Ctrl+Shift+E)';
+    fab.setAttribute('aria-label', 'Open Morrow prompt optimizer');
+    fab.innerHTML = '<span class="morrow-mark">M</span><span class="morrow-label">Morrow</span>';
     fab.style.cssText = [
-      'position:fixed', 'z-index:2147483645', 'width:40px', 'height:40px', 'border-radius:50%',
-      'background:' + accent(), 'color:#fff', 'display:grid', 'place-items:center', 'font-size:19px',
-      'cursor:pointer', 'box-shadow:0 6px 20px rgba(0,0,0,.35)', 'user-select:none',
-      'transition:transform .12s ease, box-shadow .12s ease'
+      'position:fixed', 'z-index:2147483645', 'height:42px', 'padding:0 15px 0 7px',
+      'display:flex', 'align-items:center', 'gap:9px', 'border:1px solid rgba(255,255,255,.18)',
+      'border-radius:999px', 'background:linear-gradient(135deg,' + accent() + ', #51447f)',
+      'color:#fff', 'font:650 12px/1 ui-sans-serif,system-ui,sans-serif', 'letter-spacing:.1px',
+      'cursor:pointer', 'box-shadow:0 8px 26px rgba(12,10,25,.32), inset 0 1px rgba(255,255,255,.2)',
+      'user-select:none', 'transition:transform .18s ease, box-shadow .18s ease, filter .18s ease'
     ].join(';');
-    fab.textContent = '💎';
-    fab.addEventListener('mouseenter', () => { fab.style.transform = 'scale(1.08)'; });
-    fab.addEventListener('mouseleave', () => { fab.style.transform = 'scale(1)'; });
+    fab.querySelector('.morrow-mark').style.cssText = 'width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:13px;font-weight:800;letter-spacing:-.5px';
+    fab.querySelector('.morrow-label').style.cssText = 'font-size:12px;font-weight:700';
+    fab.addEventListener('mouseenter', () => { fab.style.transform = 'translateY(-2px)'; fab.style.boxShadow = '0 12px 30px rgba(12,10,25,.4), inset 0 1px rgba(255,255,255,.2)'; });
+    fab.addEventListener('mouseleave', () => { fab.style.transform = 'translateY(0)'; fab.style.boxShadow = '0 8px 26px rgba(12,10,25,.32), inset 0 1px rgba(255,255,255,.2)'; });
+    fab.addEventListener('focus', () => { fab.style.outline = '2px solid ' + accent(); fab.style.outlineOffset = '3px'; });
+    fab.addEventListener('blur', () => { fab.style.outline = 'none'; });
     fab.addEventListener('click', () => coachCurrentPrompt());
     document.documentElement.appendChild(fab);
     positionFab();
@@ -548,8 +581,8 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
     const input = findInput();
     if (input) {
       const rect = input.getBoundingClientRect();
-      const left = Math.min(rect.right - 28, window.innerWidth - 56);
-      const top = Math.max(8, rect.top - 46);
+      const left = Math.min(rect.right - 120, window.innerWidth - 140);
+      const top = Math.max(8, rect.top - 50);
       fab.style.left = Math.max(8, left) + 'px';
       fab.style.top = top + 'px';
     } else {
@@ -795,7 +828,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
   chrome.runtime.onMessage.addListener((msg) => {
     if (!msg) return;
     if (msg.type === 'TRIGGER_COACH') coachCurrentPrompt(msg.selection || '');
-    if (msg.type === 'SETTINGS_UPDATED') { settings = msg.settings; if (fab) { fab.style.background = accent(); } }
+    if (msg.type === 'SETTINGS_UPDATED') { settings = msg.settings; if (fab) { fab.style.background = 'linear-gradient(135deg,' + accent() + ', #51447f)'; } }
   });
 
   // ------------------------------------------------------------- init
