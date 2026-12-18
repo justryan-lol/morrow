@@ -1,18 +1,18 @@
 <p align="center">
-  <img src="icons/icon128.png" alt="Prism logo" width="128" height="128" />
+  <img src="icons/icon128.png" alt="Morrow logo" width="128" height="128" />
 </p>
 
-<h1 align="center">💎 Prism</h1>
+<h1 align="center">M Morrow</h1>
 
 <p align="center">
   <em>Refract your prompts into clarity — an AI prompt coach for ChatGPT, Claude, Gemini, DeepSeek, and Perplexity.</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/infoknahmed/prism-extension/actions/workflows/ci.yml"><img src="https://github.com/infoknahmed/prism-extension/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <a href="https://github.com/justryan-lol/Morrow/actions/workflows/ci.yml"><img src="https://github.com/justryan-lol/Morrow/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b5cf6.svg" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/version-1.1.0-00e5ff.svg" alt="v1.1.0" />
-  <a href="https://infoknahmed.github.io/prism-extension/"><img src="https://img.shields.io/badge/privacy%20policy-8b5cf6?logo=githubpages" alt="Privacy Policy" /></a>
+  <a href="https://github.com/justryan-lol/Morrow/"><img src="https://img.shields.io/badge/privacy%20policy-8b5cf6?logo=githubpages" alt="Privacy Policy" /></a>
 </p>
 
 ---
@@ -35,27 +35,27 @@ A Manifest V3 browser extension that helps you write dramatically better prompts
 1. **Generate icons** (once): `npm install && npm run icons`
 2. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`)
 3. Enable **Developer mode** (top right)
-4. Click **Load unpacked** → select the `prism-extension/` folder
-5. Open [chatgpt.com](https://chatgpt.com) — the 💎 button appears near the input
-6. Type a prompt, click 💎 (or press **Ctrl+Shift+E**) → the Prism panel opens
+4. Click **Load unpacked** → select the `Morrow/` folder
+5. Open [chatgpt.com](https://chatgpt.com) — the M button appears near the input
+6. Type a prompt, click M (or press **Ctrl+Shift+E**) → the Morrow panel opens
 
 Works identically in Edge and Brave. For **Firefox** see "Firefox build" below.
 
 ## Install from a release (.crx for Brave, Vivaldi, Edge, Chromium)
 
-Every tagged release (see [Releases](https://github.com/infoknahmed/prism-extension/releases)) attaches a signed `prism-v<version>.crx` built by CI.
+Every tagged release (see [Releases](https://github.com/justryan-lol/Morrow/releases)) attaches a signed `prism-v<version>.crx` built by CI.
 
 | Item | Value |
 |---|---|
 | **Extension ID** | `jnpkmmbfccpljgfechndpgnaegfilijh` |
-| **Latest CRX** | <https://github.com/infoknahmed/prism-extension/releases/latest/download/prism-v1.1.0.crx> |
-| **Update manifest** | <https://github.com/infoknahmed/prism-extension/releases/latest/download/updates.xml> |
+| **Latest CRX** | <https://github.com/justryan-lol/Morrow/releases/latest/download/prism-v1.1.0.crx> |
+| **Update manifest** | <https://github.com/justryan-lol/Morrow/releases/latest/download/updates.xml> |
 
 The ID is deterministic — derived from the CRX signing key — so it never changes across versions. A CRX installed from any release will always keep this same ID and can pick up updates.
 
 ### Drag-and-drop install
 
-1. Download `prism-v1.1.0.crx` from the [latest release](https://github.com/infoknahmed/prism-extension/releases/latest)
+1. Download `prism-v1.1.0.crx` from the [latest release](https://github.com/justryan-lol/Morrow/releases/latest)
 2. Open `brave://extensions` / `vivaldi://extensions` / `edge://extensions`
 3. Enable **Developer mode**
 4. Drag the `.crx` file onto the extensions page → confirm the install prompt
@@ -64,12 +64,12 @@ The ID is deterministic — derived from the CRX signing key — so it never cha
 
 ### Auto-updates via `updates.xml`
 
-Drag-and-drop installs do **not** get an update URL, so they won't auto-update. To install Prism with silent updates from GitHub Releases, register it via browser policy, pointing at the update manifest:
+Drag-and-drop installs do **not** get an update URL, so they won't auto-update. To install Morrow with silent updates from GitHub Releases, register it via browser policy, pointing at the update manifest:
 
 **Windows** — in `regedit`, under the policy hive for your browser, create `ExtensionInstallForcelist` and add a string value `1` with data:
 
 ```
-jnpkmmbfccpljgfechndpgnaegfilijh;https://github.com/infoknahmed/prism-extension/releases/latest/download/updates.xml
+jnpkmmbfccpljgfechndpgnaegfilijh;https://github.com/justryan-lol/Morrow/releases/latest/download/updates.xml
 ```
 
 Policy key per browser:
@@ -84,7 +84,7 @@ Policy key per browser:
 
 ```json
 {
-  "external_update_url": "https://github.com/infoknahmed/prism-extension/releases/latest/download/updates.xml"
+  "external_update_url": "https://github.com/justryan-lol/Morrow/releases/latest/download/updates.xml"
 }
 ```
 
@@ -163,7 +163,7 @@ Or manually: after `npm run build`, replace `dist/manifest.json` with `manifest.
 
 ## Logo
 
-`icons/icon.svg` is the Prism brand mark: a sleek geometric prism (triangle) on a dark navy rounded square, with light refracting through it into a neon spectrum (cyan → purple → pink → amber). Thin luminous edges, soft inner glow — flat, minimal, modern SaaS style. The PNG toolbar/store icons are rasterized from this SVG by `scripts/generate-icons.js`.
+`icons/icon.svg` is the Morrow brand mark: a sleek geometric prism (triangle) on a dark navy rounded square, with light refracting through it into a neon spectrum (cyan → purple → pink → amber). Thin luminous edges, soft inner glow — flat, minimal, modern SaaS style. The PNG toolbar/store icons are rasterized from this SVG by `scripts/generate-icons.js`.
 
 ## Architecture
 
@@ -208,12 +208,12 @@ tests/                   Self-diagnostics + dummy chat page
 
 | Problem | Fix |
 |---|---|
-| 💎 button doesn't appear | Refresh the tab after load/reload of the extension |
+| M button doesn't appear | Refresh the tab after load/reload of the extension |
 | "Cloud AI is off in your privacy settings" | Options → Engine → enable **Allow cloud AI** |
 | 401 / invalid key | Re-enter the key in Options → API Keys (saved encrypted) |
 | 429 rate limit | Wait a moment; or switch provider |
 | Ollama unreachable | Start with `OLLAMA_ORIGINS="chrome-extension://*"` and check the URL |
-| Shortcut does nothing | Site may override it — use the 💎 button; check `chrome://extensions/shortcuts` |
+| Shortcut does nothing | Site may override it — use the M button; check `chrome://extensions/shortcuts` |
 | Reset everything | Options → Data → Reset all settings |
 
 ## Privacy statement
