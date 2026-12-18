@@ -1,5 +1,5 @@
 {
-  "name": "prism-extension",
+  "name": "morrow-extension",
   "version": "1.2.0",
   "description": "Morrow — an AI prompt optimizer and workspace. Analyzes and optimizes your AI prompts for ChatGPT, Claude, Gemini, DeepSeek and Perplexity.",
   "private": true,
