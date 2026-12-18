@@ -435,12 +435,12 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
 
   function renderResult(body, result) {
     const s = result.analysis.scores;
-    const dim = (v) => `<div class="score"><div class="num" style="color:${scoreColor(v)}">${v}</div><div class="bar"><i style="width:${v}%"></i></div></div>`;
+    const dim = (v, label) => `<div class="score"><div class="num" style="color:${scoreColor(v)}">${v}</div><div class="lbl">${label}</div><div class="bar"><i style="width:${v}%"></i></div></div>`;
 
     body.innerHTML = `
       <div class="scores">
-        ${dim(s.clarity)}${dim(s.specificity)}${dim(s.efficiency)}${dim(s.safety)}
-        <div class="score"><div class="num" style="color:${accent()}">${s.overall}</div><div class="bar"><i style="width:${s.overall}%"></i></div></div>
+        ${dim(s.clarity, 'Clarity')}${dim(s.specificity, 'Specificity')}${dim(s.efficiency, 'Efficiency')}${dim(s.safety, 'Safety')}
+        <div class="score"><div class="num" style="color:${accent()}">${s.overall}</div><div class="lbl">Overall</div><div class="bar"><i style="width:${s.overall}%"></i></div></div>
       </div>
       <div class="tags">
         <span class="tag">goal: ${esc(result.analysis.goal)}</span>
