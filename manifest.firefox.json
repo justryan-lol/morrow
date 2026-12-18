@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Prism",
-  "short_name": "Prism",
+  "name": "Morrow",
+  "short_name": "Morrow",
   "version": "1.1.0",
-  "description": "Refract your prompts into clarity. Prism analyzes and optimizes your AI prompts for better results.",
+  "description": "Turn rough prompts into clear instructions. Morrow analyzes and optimizes your AI prompts for better results.",
   "browser_specific_settings": {
     "gecko": {
       "id": "prism@freebuff.dev",
@@ -19,7 +19,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Prism",
+    "default_title": "Morrow",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
