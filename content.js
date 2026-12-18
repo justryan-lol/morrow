@@ -130,6 +130,17 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
     try { return AD.conversation() || ''; } catch (_) { return ''; }
   }
 
+  function modeGuidance() {
+    const mode = settings && settings.workspaceMode || 'general';
+    const guidance = {
+      developer: 'Workspace mode: Developer. Prioritize technically accurate solutions, explicit assumptions, runnable examples, edge cases, and maintainable code.',
+      study: 'Workspace mode: Study. Teach step by step, adapt to the learner level, define unfamiliar terms, use examples, and check understanding.',
+      creative: 'Workspace mode: Creative. Prioritize originality, vivid details, coherent style, strong structure, and avoid generic clichés.',
+      research: 'Workspace mode: Research. Separate facts from interpretation, prioritize credible evidence, identify uncertainty, and avoid invented sources.'
+    };
+    return guidance[mode] || '';
+  }
+
   // ---------------------------------------------------------- settings
 
   let settings = null;
@@ -217,6 +228,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       .tag.warn { border-color: #ef4444; color: #ef4444; }
       .tag.learn { border-color: ${a}; color: ${a}; }
       .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .refine-box { display: flex; flex-direction: column; gap: 7px; }\n      .refine-row { display: flex; gap: 8px; }\n      .refine-input { min-width: 0; flex: 1; background: ${light ? '#1b1b26' : '#1b1b26'}; color: inherit; border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'}; border-radius: 9px; padding: 9px 11px; font-size: 12px; }
       button.act {
         border: none; border-radius: 9px; padding: 8px 14px; font-size: 12.5px; font-weight: 600;
         cursor: pointer; background: ${light ? '#ececf2' : '#262633'}; color: inherit;
@@ -287,7 +299,9 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
 
   async function coachCurrentPrompt(preselected) {
     const input = findInput();
-    const promptText = (preselected && preselected.trim()) || readInput(input).trim();
+    const rawPromptText = (preselected && preselected.trim()) || readInput(input).trim();
+    const modeNote = modeGuidance();
+    const promptText = rawPromptText ? rawPromptText + (modeNote ? '\n\n' + modeNote : '') : '';
     if (!promptText) {
       toast('Type or select a prompt first, then press the coach button.', 'err');
       openPanel({ empty: 'No prompt detected. Type or select some text and try again.' });
@@ -446,6 +460,10 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
           <textarea class="opt">${esc(result.optimized)}</textarea>
         </div>
       </div>
+      <div class="refine-box">
+        <div class="sec-title">Refine this result</div>
+        <div class="refine-row"><input class="refine-input" type="text" placeholder="e.g. make it shorter or more technical" /><button class="act" data-x="refine">Refine</button></div>
+      </div>
       <div class="actions">
         <button class="act primary" data-x="replace">Replace prompt</button>
         <button class="act" data-x="copy">Copy optimized</button>
@@ -454,6 +472,11 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       </div>
     `;
 
+    body.querySelector('[data-x="refine"]').addEventListener('click', () => {
+      const instruction = (body.querySelector('.refine-input').value || '').trim();
+      if (!instruction) return toast('Add a refinement instruction first.', 'err');
+      coachCurrentPrompt(result.original + '\n\nRefinement request: ' + instruction);
+    });
     body.querySelector('[data-x="replace"]').addEventListener('click', () => {
       const input = findInput();
       const text = body.querySelector('.opt').value;
