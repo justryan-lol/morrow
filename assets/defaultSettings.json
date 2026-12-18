@@ -1,6 +1,7 @@
 {
   "version": 1,
   "provider": "offline",
+  "workspaceMode": "general",
   "privacy": {
     "allowCloudAi": false
   },
