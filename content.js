@@ -2,7 +2,7 @@ import { analyzeTurn, extractConstraints } from './packages/core/index.ts';
 import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElement } from './packages/adapters/claude-adapter.ts';
 
 /**
- * Prism — content script.
+ * Morrow — content script.
  * Injects a floating coach button on supported AI chat sites, reads the
  * current prompt + conversation context, and renders a shadow-DOM coach
  * panel with analysis, optimized prompt, side-by-side comparison,
@@ -252,7 +252,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
   function ensureHost() {
     if (root) return root;
     host = document.createElement('div');
-    host.id = 'prism-host';
+    host.id = 'morrow-host';
     document.documentElement.appendChild(host);
     root = host.attachShadow({ mode: 'open' });
     return root;
@@ -311,7 +311,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       toast(res.mode === 'offline' ? 'Coached with the built-in rule engine' :
             res.mode === 'offline-fallback' ? 'AI unavailable — used rule-based coach' : 'Prompt optimized with AI', res.mode === 'offline-fallback' ? '' : 'ok');
     } catch (e) {
-      openPanel({ error: 'Network error — could not reach the Prism background. Please try again.' });
+      openPanel({ error: 'Network error — could not reach the Morrow background. Please try again.' });
       toast('Network error, please try again.', 'err');
     }
   }
@@ -334,8 +334,8 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
 
     panel.innerHTML = `
       <div class="head">
-        <div class="logo">🎓</div>
-        <div class="title">Prism</div>
+        <div class="logo">M</div>
+        <div class="title">Morrow</div>
         <span class="mode-badge">${esc(state && state.result ? (state.result.mode === 'offline' || state.result.mode === 'offline-fallback' ? 'rule-based' : 'AI') : (settings && settings.provider !== 'offline' ? 'AI: ' + settings.provider : 'offline'))}</span>
         <button class="icon-btn" data-x="templates" title="Templates">📋</button>
         <button class="icon-btn" data-x="close" title="Close">✕</button>
@@ -526,18 +526,26 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
 
   function ensureFab() {
     if (fab || !(settings && settings.behavior && settings.behavior.showButtonOnSites !== false)) return;
-    fab = document.createElement('div');
-    fab.id = 'prism-fab';
-    fab.title = 'Prism (Ctrl+Shift+E)';
+    fab = document.createElement('button');
+    fab.id = 'morrow-fab';
+    fab.type = 'button';
+    fab.title = 'Morrow · Improve this prompt (Ctrl+Shift+E)';
+    fab.setAttribute('aria-label', 'Open Morrow prompt optimizer');
+    fab.innerHTML = '<span class="morrow-mark">M</span><span class="morrow-label">Morrow</span>';
     fab.style.cssText = [
-      'position:fixed', 'z-index:2147483645', 'width:40px', 'height:40px', 'border-radius:50%',
-      'background:' + accent(), 'color:#fff', 'display:grid', 'place-items:center', 'font-size:19px',
-      'cursor:pointer', 'box-shadow:0 6px 20px rgba(0,0,0,.35)', 'user-select:none',
-      'transition:transform .12s ease, box-shadow .12s ease'
+      'position:fixed', 'z-index:2147483645', 'height:42px', 'padding:0 15px 0 7px',
+      'display:flex', 'align-items:center', 'gap:9px', 'border:1px solid rgba(255,255,255,.18)',
+      'border-radius:999px', 'background:linear-gradient(135deg,' + accent() + ', #51447f)',
+      'color:#fff', 'font:650 12px/1 ui-sans-serif,system-ui,sans-serif', 'letter-spacing:.1px',
+      'cursor:pointer', 'box-shadow:0 8px 26px rgba(12,10,25,.32), inset 0 1px rgba(255,255,255,.2)',
+      'user-select:none', 'transition:transform .18s ease, box-shadow .18s ease, filter .18s ease'
     ].join(';');
-    fab.textContent = '💎';
-    fab.addEventListener('mouseenter', () => { fab.style.transform = 'scale(1.08)'; });
-    fab.addEventListener('mouseleave', () => { fab.style.transform = 'scale(1)'; });
+    fab.querySelector('.morrow-mark').style.cssText = 'width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:13px;font-weight:800;letter-spacing:-.5px';
+    fab.querySelector('.morrow-label').style.cssText = 'font-size:12px;font-weight:700';
+    fab.addEventListener('mouseenter', () => { fab.style.transform = 'translateY(-2px)'; fab.style.boxShadow = '0 12px 30px rgba(12,10,25,.4), inset 0 1px rgba(255,255,255,.2)'; });
+    fab.addEventListener('mouseleave', () => { fab.style.transform = 'translateY(0)'; fab.style.boxShadow = '0 8px 26px rgba(12,10,25,.32), inset 0 1px rgba(255,255,255,.2)'; });
+    fab.addEventListener('focus', () => { fab.style.outline = '2px solid ' + accent(); fab.style.outlineOffset = '3px'; });
+    fab.addEventListener('blur', () => { fab.style.outline = 'none'; });
     fab.addEventListener('click', () => coachCurrentPrompt());
     document.documentElement.appendChild(fab);
     positionFab();
