@@ -1,5 +1,5 @@
 /**
- * Prism — options page logic.
+ * Morrow — options page logic.
  */
 (() => {
   'use strict';
