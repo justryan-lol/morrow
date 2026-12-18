@@ -9,7 +9,8 @@
     "build": "node scripts/build.js",
     "pack": "node scripts/build.js && node scripts/pack.js && node scripts/verify-zip.js",
     "test": "node tests/diagnostic.js",
-    "verify": "npm run icons && npm run build && npm test && node --check background.js && node --check content.js && node --check utils/storage.js && node --check utils/promptAnalyzer.js && node --check utils/templateManager.js && node --check utils/api.js && node --check popup/popup.js && node --check options/options.js && node --check scripts/build.js && node --check scripts/pack.js && node --check scripts/generate-icons.js && echo VERIFY_OK"
+    "verify": "npm run icons && npm run build && npm test && node --check background.js && node --check content.js && node --check utils/storage.js && node --check utils/promptAnalyzer.js && node --check utils/templateManager.js && node --check utils/api.js && node --check popup/popup.js && node --check options/options.js && node --check scripts/build.js && node --check scripts/pack.js && node --check scripts/generate-icons.js && echo VERIFY_OK",
+    "build:firefox": "npm run build && node -e \"require('fs').copyFileSync('manifest.firefox.json','dist/manifest.json')\""
   },
   "devDependencies": {
     "crx3": "^2.0.0",
