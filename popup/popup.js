@@ -1,5 +1,5 @@
 /**
- * Prism — popup logic.
+ * Morrow — popup logic.
  * Shows status, quick settings, recent history; can trigger a coach on the
  * active tab and copy/replace the optimized prompt.
  */
