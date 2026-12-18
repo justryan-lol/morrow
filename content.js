@@ -228,7 +228,9 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       .tag.warn { border-color: #ef4444; color: #ef4444; }
       .tag.learn { border-color: ${a}; color: ${a}; }
       .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-      .refine-box { display: flex; flex-direction: column; gap: 7px; }\n      .refine-row { display: flex; gap: 8px; }\n      .refine-input { min-width: 0; flex: 1; background: ${light ? '#f7f7fa' : '#1b1b26'}; color: inherit; border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'}; border-radius: 9px; padding: 9px 11px; font-size: 12px; }
+      .refine-box { display: flex; flex-direction: column; gap: 7px; }
+      .refine-row { display: flex; gap: 8px; }
+      .refine-input { min-width: 0; flex: 1; background: ${light ? '#f7f7fa' : '#1b1b26'}; color: inherit; border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'}; border-radius: 9px; padding: 9px 11px; font-size: 12px; }
       button.act {
         border: none; border-radius: 9px; padding: 8px 14px; font-size: 12.5px; font-weight: 600;
         cursor: pointer; background: ${light ? '#ececf2' : '#262633'}; color: inherit;
