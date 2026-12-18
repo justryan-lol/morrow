@@ -179,17 +179,17 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       :host { all: initial; }
       * { box-sizing: border-box; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
       .panel {
-        position: fixed; z-index: 2147483646; width: min(680px, calc(100vw - 24px));
-        max-height: min(76vh, 640px); display: flex; flex-direction: column;
+        position: fixed; z-index: 2147483646; width: min(740px, calc(100vw - 24px));
+        max-height: min(82vh, 720px); display: flex; flex-direction: column;
         background: ${light ? '#ffffff' : '#14141b'};
         color: ${light ? '#1a1a24' : '#e8e8f0'};
         border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'};
-        border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,${light ? '.18' : '.55'});
+        border-radius: 20px; backdrop-filter: blur(18px); box-shadow: 0 18px 50px rgba(0,0,0,${light ? '.18' : '.55'});
         font-size: ${(settings && settings.appearance && settings.appearance.fontSize === 'small' && '13px') ||
                     (settings && settings.appearance && settings.appearance.fontSize === 'large' && '16px') || '14px'};
       }
-      .head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid ${light ? '#ececf2' : '#23232f'}; cursor: move; user-select: none; }
-      .logo { width: 22px; height: 22px; border-radius: 6px; background: ${a}; display: grid; place-items: center; font-size: 13px; }
+      .head { display: flex; align-items: center; gap: 8px; padding: 14px 17px; border-bottom: 1px solid ${light ? '#ececf2' : '#23232f'}; cursor: move; user-select: none; }
+      .logo { width: 30px; height: 30px; border-radius: 10px; background: ${a}; display: grid; place-items: center; font-size: 13px; }
       .title { font-weight: 700; font-size: 13px; letter-spacing: .2px; flex: 1; }
       .mode-badge { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid ${a}; color: ${a}; }
       .icon-btn { background: none; border: none; color: inherit; opacity: .6; cursor: pointer; font-size: 15px; padding: 2px 6px; border-radius: 6px; }
@@ -208,7 +208,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
         width: 100%; min-height: 150px; max-height: 240px; resize: vertical;
         background: ${light ? '#f7f7fa' : '#1b1b26'};
         color: inherit; border: 1px solid ${light ? '#d9d9e3' : '#2c2c3a'};
-        border-radius: 10px; padding: 10px; font-size: 12.5px; line-height: 1.5;
+        border-radius: 12px; padding: 12px; font-size: 12.5px; line-height: 1.5;
         font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; white-space: pre-wrap;
       }
       .compare .orig { overflow: auto; }
