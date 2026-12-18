@@ -34,6 +34,7 @@
   const DEFAULT_SETTINGS = {
     version: 1,
     provider: 'offline',
+    workspaceMode: 'general',
     privacy: { allowCloudAi: false },
     offlineMode: true,
     models: {
