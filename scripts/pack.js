@@ -1,6 +1,6 @@
 /**
- * Prism — dependency-free .zip packager for the Chrome Web Store.
- * Produces dist/prism-v<version>.zip from dist/.
+ * Morrow — dependency-free .zip packager for the Chrome Web Store.
+ * Produces dist/morrow-v<version>.zip from dist/.
  */
 'use strict';
 const fs = require('fs');
@@ -115,7 +115,7 @@ function main() {
   const { centralBuf, end } = zipFinal(centralEntries, offset);
 
   const zip = Buffer.concat([...localParts, centralBuf, end]);
-  const out = path.join(ROOT, 'dist', 'prism-v' + manifest.version + '.zip');
+  const out = path.join(ROOT, 'dist', 'morrow-v' + manifest.version + '.zip');
   fs.writeFileSync(out, zip);
   console.log('[pack] ' + path.relative(ROOT, out) + ' — ' + (zip.length / 1024).toFixed(1) + ' KB, ' + files.length + ' files');
 }
