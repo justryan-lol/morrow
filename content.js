@@ -301,7 +301,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
     const input = findInput();
     const rawPromptText = (preselected && preselected.trim()) || readInput(input).trim();
     const modeNote = modeGuidance();
-    const promptText = rawPromptText ? rawPromptText + (modeNote ? '\n\n' + modeNote : '') : '';
+    const promptText = rawPromptText ? rawPromptText + (modeNote && !rawPromptText.includes(modeNote) ? '\n\n' + modeNote : '') : '';
     if (!promptText) {
       toast('Type or select a prompt first, then press the coach button.', 'err');
       openPanel({ empty: 'No prompt detected. Type or select some text and try again.' });
@@ -444,7 +444,7 @@ import { CLAUDE_ASSISTANT_MESSAGE_SELECTOR, getLastResponse, getLastResponseElem
       </div>
       <div class="tags">
         <span class="tag">goal: ${esc(result.analysis.goal)}</span>
-        <span class="tag">tone: ${esc(result.analysis.tone)}</span>
+        <span class="tag">tone: ${esc(result.analysis.tone)}</span>\n        <span class="tag learn">mode: ${esc((settings && settings.workspaceMode) || 'general')}</span>\n        ${(result.analysis.missingContext || []).slice(0, 3).map((m) => `<span class="tag">Consider adding: ${esc(m)}</span>`).join('')}
         <span class="tag">~${result.analysis.wordCount} words · ~${result.analysis.tokenEstimate} tokens</span>
         ${(result.notes || []).map((n) => `<span class="tag ${n.type === 'warn' ? 'warn' : n.type === 'learn' ? 'learn' : ''}">${esc(n.text)}</span>`).join('')}
         ${result.analysis.safetyIssues.map((i) => `<span class="tag warn">⚠ ${esc(i.message)}</span>`).join('')}
