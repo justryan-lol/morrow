@@ -117,7 +117,7 @@
       if (!res || !res.ok) throw new Error((res && res.error) || 'Coaching failed.');
       await navigator.clipboard.writeText(res.optimized);
       el.status.textContent = 'Optimized prompt copied to clipboard.';
-      el.coachTab.textContent = '✨ Copied! Open Prism again to reuse';
+      el.coachTab.textContent = '✨ Copied! Open Morrow again to reuse';
     } catch (e) {
       el.status.textContent = e.message || 'Could not coach this tab.';
       el.coachTab.disabled = false;
