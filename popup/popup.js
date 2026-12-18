@@ -20,7 +20,8 @@
     clearHistory: $('clearHistory'),
     openOptions: $('openOptions'),
     openFavorites: $('openFavorites'),
-    modeBadge: $('modeBadge')
+    modeBadge: $('modeBadge'),
+    workspaceMode: $('workspaceMode')
   };
 
   let settings = null;
@@ -55,6 +56,7 @@
     }
     applyTheme(settings);
     el.provider.value = settings.provider || 'offline';
+    el.workspaceMode.value = settings.workspaceMode || 'general';
     el.allowCloud.checked = !!(settings.privacy && settings.privacy.allowCloudAi);
     el.theme.value = (settings.appearance && settings.appearance.theme) || 'dark';
     el.accent.value = (settings.appearance && settings.appearance.accent) || 'violet';
@@ -126,6 +128,10 @@
   el.provider.addEventListener('change', async () => {
     settings = await CoachStorage.saveSettings({ provider: el.provider.value });
     await init();
+  });
+  el.workspaceMode.addEventListener('change', async () => {
+    settings = await CoachStorage.saveSettings({ workspaceMode: el.workspaceMode.value });
+    el.status.textContent = 'Workspace mode saved.';
   });
   el.allowCloud.addEventListener('change', async () => {
     settings = await CoachStorage.saveSettings({ privacy: { allowCloudAi: el.allowCloud.checked } });
