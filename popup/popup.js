@@ -132,6 +132,7 @@
   el.workspaceMode.addEventListener('change', async () => {
     settings = await CoachStorage.saveSettings({ workspaceMode: el.workspaceMode.value });
     el.status.textContent = 'Workspace mode saved.';
+    notifyTabs();
   });
   el.allowCloud.addEventListener('change', async () => {
     settings = await CoachStorage.saveSettings({ privacy: { allowCloudAi: el.allowCloud.checked } });
