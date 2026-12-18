@@ -100,7 +100,7 @@ async function main() {
     '<?xml version=\'1.0\' encoding=\'UTF-8\'?>',
     '<gupdate xmlns=\'http://www.google.com/update2/response\' protocol=\'2.0\'>',
     '  <app appid=\'' + extId + '\'>',
-    '    <updatecheck codebase=\'https://github.com/' + repo + '/releases/latest/download/prism-v' + pkg.version + '.crx\' version=\'' + pkg.version + '\' />',
+    '    <updatecheck codebase=\'https://github.com/' + repo + '/releases/latest/download/morrow-v' + pkg.version + '.crx\' version=\'' + pkg.version + '\' />',
     '  </app>',
     '</gupdate>',
     ''
